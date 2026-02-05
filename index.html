@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIGI Hub | Inclusive Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --primary: #6366f1;
+    --secondary: #22c55e;
+    --accent: #f59e0b;
+    --card: #ffffff;
+    --border: #e5e7eb;
+}
+
+[data-theme="accessible"] {
+    --bg: #ffffff;
+    --text: #000000;
+    --primary: #003cff;
+    --secondary: #ffd500;
+    --accent: #000000;
+    --card: #f2f2f2;
+    --border: #000000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding-bottom: 80px;
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: var(--primary);
+}
+
+nav button {
+    margin-left: 15px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+/* HERO */
+.hero {
+    padding: 90px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+.hero h2 {
+    font-size: 2.6rem;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 20px auto 40px;
+}
+
+.btn {
+    background: var(--accent);
+    padding: 14px 36px;
+    border-radius: 10px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+/* TRUST BAR */
+.trust-bar {
+    background: var(--card);
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+    font-weight: 600;
+}
+
+/* SECTIONS */
+.section {
+    padding: 70px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+}
+
+/* HOW IT WORKS */
+.how-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.how-card:hover {
+    transform: translateY(-6px);
+}
+
+.mini-btn {
+    margin-top: 15px;
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* CTA */
+.cta {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--card);
+    padding: 30px;
+    max-width: 420px;
+    border-radius: 14px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+/* FOOTER */
+footer {
+    background: var(--card);
+    padding: 30px;
+    text-align: center;
+    border-top: 2px solid var(--border);
+}
+
+/* CONTACT BAR */
+.contact-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    border-top: 2px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px;
+}
+.cart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 15px;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.cart-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--primary);
+}
+
+.cart-btn:hover svg {
+    stroke: var(--accent);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BIGI Hub</h1>
+    <nav>
+        <button onclick="toggleTheme()">🌓 Accessibility</button>
+        <button onclick="window.location.href='login.html'">Login</button>
+        <button onclick="openModal('sell')">Sell</button>
+		<button class="cart-btn" aria-label="Cart" onclick="window.location.href='cart.html'">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 6h13M7 13L5.4 5M16 21a1 1 0 100-2 1 1 0 000 2zm-8 0a1 1 0 100-2 1 1 0 000 2z" />
+    </svg>
+</button>
+
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Buy, Sell & Build — All in One Marketplace</h2>
+    <p>A trusted, inclusive platform to buy products or sell your own.</p>
+    <button class="btn" onclick="window.location.href='login.html'">Get Started</button>
+</section>
+
+<div class="trust-bar">
+    <span>✔ Verified Listings</span>
+    <span>✔ Secure Platform</span>
+    <span>✔ Local Support</span>
+    <span>✔ Accessibility First</span>
+</div>
+
+<section class="section">
+    <h3>How It Works</h3>
+    <div class="grid">
+
+        <div class="card how-card" onclick="window.location.href='login.html'">
+            <strong>1️⃣ Sign up or log in</strong>
+            <p>Create an account to start.</p>
+            <button class="mini-btn">Login</button>
+        </div>
+
+        <div class="card how-card" onclick="openModal('sell')">
+            <strong>2️⃣ List your product</strong>
+            <p>Sell physical or digital items.</p>
+            <button class="mini-btn">Sell</button>
+        </div>
+
+        <div class="card how-card" onclick="scrollToTop()">
+            <strong>3️⃣ Trade safely</strong>
+            <p>We help protect buyers & sellers.</p>
+            <button class="mini-btn">Browse</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Ready to get started?</h2>
+    <button class="btn" onclick="openModal('sell')">Start Selling</button>
+</section>
+
+<!-- SELL MODAL -->
+<div class="modal" id="sell">
+    <div class="modal-content">
+        <h3>Sell on BIGI Hub</h3>
+        <select>
+            <option>Physical Product</option>
+            <option>Website</option>
+            <option>Digital Service</option>
+        </select>
+        <input placeholder="Title">
+        <textarea rows="4" placeholder="Description"></textarea>
+        <input type="number" placeholder="Price (ZAR)">
+        <button class="btn">Submit</button><br><br>
+        <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<footer>
+    © 2026 BIGI Hub • Inclusive Marketplace
+</footer>
+
+<div class="contact-bar">
+    <a href="mailto:support@bigihub.com">📧 Email</a>
+    <a href="https://wa.me/1234567890">💬 WhatsApp</a>
+    <a href="https://instagram.com/bigihub">📸 Instagram</a>
+</div>
+
+<script>
+function toggleTheme() {
+    document.documentElement.toggleAttribute('data-theme', 'accessible');
+}
+
+function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal() {
+    document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+}
+
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

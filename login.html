@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | BIGI Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #f8fafc;
+    --text: #0f172a;
+    --primary: #6366f1;
+    --secondary: #22c55e;
+    --accent: #f59e0b;
+    --card: #ffffff;
+    --border: #e5e7eb;
+}
+
+[data-theme="accessible"] {
+    --bg: #ffffff;
+    --text: #000000;
+    --primary: #003cff;
+    --secondary: #ffd500;
+    --accent: #000000;
+    --card: #f2f2f2;
+    --border: #000000;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--border);
+    background: var(--card);
+}
+
+header h1 {
+    color: var(--primary);
+    font-size: 1.4rem;
+}
+
+/* MAIN */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* AUTH CARD */
+.auth-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+}
+
+.auth-card h2 {
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    opacity: 0.85;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    font-size: 1rem;
+}
+
+/* CAPTCHA */
+.captcha-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 20px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.captcha-box:hover {
+    border-color: var(--primary);
+}
+
+.captcha-box input {
+    display: none;
+}
+
+.checkmark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.checkmark::after {
+    content: "✓";
+    font-weight: 800;
+    font-size: 14px;
+    color: white;
+    display: none;
+}
+
+.captcha-box input:checked + .checkmark {
+    background: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.captcha-box input:checked + .checkmark::after {
+    display: block;
+}
+
+.captcha-text {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* BUTTON */
+.btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    margin-top: 10px;
+}
+
+/* SWITCH */
+.switch {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.switch button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    padding: 18px;
+    text-align: center;
+    border-top: 2px solid var(--border);
+    background: var(--card);
+    font-size: 0.9rem;
+}
+
+/* ACCESSIBILITY */
+a:focus, button:focus, input:focus {
+    outline: 4px solid var(--secondary);
+    outline-offset: 3px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BIGI Hub</h1>
+    <button onclick="toggleTheme()" class="btn secondary" style="width:auto;">🌓 Accessibility</button>
+</header>
+
+<main>
+
+    <!-- LOGIN -->
+    <div class="auth-card" id="loginBox">
+        <h2>Welcome Back</h2>
+        <p>Sign in to your BIGI Hub account</p>
+
+        <input type="email" placeholder="Email address" required>
+        <input type="password" placeholder="Password" required>
+
+        <label class="captcha-box">
+            <input type="checkbox" required>
+            <span class="checkmark"></span>
+            <span class="captcha-text">I am not a robot</span>
+        </label>
+
+        <button class="btn">Login</button>
+
+        <div class="switch">
+            Don’t have an account?
+            <button onclick="toggleAuth()">Create one</button>
+        </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="auth-card" id="signupBox" style="display:none;">
+        <h2>Create Account</h2>
+        <p>Join BIGI Hub and start buying or selling</p>
+
+        <input placeholder="Full name" required>
+        <input type="email" placeholder="Email address" required>
+        <input type="password" placeholder="Password" required>
+
+        <label class="captcha-box">
+            <input type="checkbox" required>
+            <span class="checkmark"></span>
+            <span class="captcha-text">I am not a robot</span>
+        </label>
+
+        <button class="btn">Sign Up</button>
+
+        <div class="switch">
+            Already have an account?
+            <button onclick="toggleAuth()">Login</button>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 BIGI Hub • Secure • Inclusive
+</footer>
+
+<script>
+function toggleAuth() {
+    const login = document.getElementById('loginBox');
+    const signup = document.getElementById('signupBox');
+    login.style.display = login.style.display === 'none' ? 'block' : 'none';
+    signup.style.display = signup.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    if (current === 'accessible') {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'default');
+    } else {
+        document.documentElement.setAttribute('data-theme', 'accessible');
+        localStorage.setItem('theme', 'accessible');
+    }
+}
+
+if (localStorage.getItem('theme') === 'accessible') {
+    document.documentElement.setAttribute('data-theme', 'accessible');
+}
+</script>
+
+</body>
+</html>
